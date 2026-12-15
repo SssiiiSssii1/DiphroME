@@ -6,7 +6,7 @@ import type { SocialLink } from "./types";
 export const site = {
   name: "Mohamed A. Abdel Fattah",
   handle: "SssiiiSssii1",
-  role: "Software Enginner",
+  role: "Software Engineer",
   location: "Home Where We Are",
 
   /**
@@ -14,7 +14,7 @@ export const site = {
    * and what I care about beyond the code.
    */
   tagline:
-    "I'm a software enginner with three years of experience building systems that have to hold up in production. I contribute to open source, and I'm drawn to cybersecurity and bioinformatics — fields where the details genuinely matter. Above all, I care about people: I think technology is only worth building when it improves human lives.",
+    "I'm a software engineer with three years of experience building systems that have to hold up in production. I contribute to open source, and I'm drawn to cybersecurity and bioinformatics — fields where the details genuinely matter. Above all, I care about people: I think technology is only worth building when it improves human lives.",
 
   /** Short labels shown under the hero summary to make my focus scannable. */
   focus: ["Back End", "Open source", "Cybersecurity", "Bioinformatics", "Humanity", "philosophy"],
