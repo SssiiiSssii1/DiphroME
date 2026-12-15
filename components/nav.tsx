@@ -43,22 +43,22 @@ export function Nav() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-background/80 backdrop-blur">
+    <header className="nav-bar">
       <nav
         aria-label="Primary"
-        className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-4"
+        className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 pb-3 pt-2 sm:px-8"
       >
-        <div className="flex items-center gap-2">
-          <a
-            href="#top"
-            className="font-mono text-sm text-foreground transition-colors hover:text-accent"
-          >
-            <span className="text-accent">~/</span>
+        <div className="flex items-center gap-3">
+          <a href="#top" className="logo-tape">
+            <span>~/</span>
             {site.handle}
+            <span className="caret" aria-hidden="true">
+              &gt;_
+            </span>
           </a>
           <TerminalEasterEgg />
         </div>
-        <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm">
+        <ul className="flex flex-wrap items-center gap-x-5 gap-y-1">
           {items.map((item) => {
             const isActive = active === item.href;
             return (
@@ -66,11 +66,7 @@ export function Nav() {
                 <a
                   href={item.href}
                   aria-current={isActive ? "true" : undefined}
-                  className={`inline-block border-b pb-0.5 transition-colors ${
-                    isActive
-                      ? "border-accent text-foreground"
-                      : "border-transparent text-muted hover:border-line-strong hover:text-foreground"
-                  }`}
+                  className="nav-link"
                 >
                   {item.label}
                 </a>

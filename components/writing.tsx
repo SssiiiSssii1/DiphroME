@@ -12,7 +12,7 @@ export function Writing() {
       intro="Some ideas are too long for a commit message. I write in Arabic when a subject needs more room than a terminal gives it."
     >
       {writings.length === 0 ? (
-        <p className="max-w-xl rounded-lg border border-dashed border-line-strong bg-surface/40 px-5 py-6 font-mono text-sm text-faint">
+        <p className="sketch sk-b max-w-xl px-5 py-6 font-mono text-sm text-faint">
           No writing listed yet. Add it in{" "}
           <span className="text-muted">data/writing.ts</span>.
         </p>
@@ -21,17 +21,17 @@ export function Writing() {
           {writings.map((writing, index) => (
             <li key={writing.href}>
               <Reveal delay={index * 70}>
-                <article className="rounded-xl border border-line bg-surface/40 p-6 transition-colors hover:border-line-strong sm:p-7">
+                <article className="sketch sk-b p-6 sm:p-7">
                   <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
                     <div lang="ar" dir="rtl" className="min-w-0">
-                      <h3 className="text-balance font-arabic text-2xl font-semibold leading-normal text-foreground">
+                      <h3 className="display text-balance font-arabic text-2xl leading-normal text-foreground">
                         {writing.title}
                       </h3>
                     </div>
                     <span
                       lang="ar"
                       dir="rtl"
-                      className="rounded border border-line bg-elevated/60 px-2.5 py-1 font-arabic text-xs text-muted"
+                      className="chip font-arabic"
                     >
                       {writing.language}
                     </span>
@@ -53,7 +53,7 @@ export function Writing() {
                           >
                             <span
                               aria-hidden="true"
-                              className="font-mono text-xs text-accent-dim"
+                              className="font-mono text-xs text-yellow"
                             >
                               ↳
                             </span>
@@ -75,7 +75,7 @@ export function Writing() {
                       href={writing.href}
                       target="_blank"
                       rel="noreferrer noopener"
-                      className="group inline-flex items-center gap-1.5 font-mono text-xs text-accent transition-colors hover:text-foreground"
+                      className="group inline-flex items-center gap-1.5 font-hand text-[17px] text-accent transition-colors hover:text-foreground"
                     >
                       visit the blog
                       <ArrowUpRightIcon className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

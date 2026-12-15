@@ -112,7 +112,7 @@ export function TerminalEasterEgg() {
         aria-label="Open interactive terminal"
         title="Open interactive terminal"
         onClick={() => setIsOpen(true)}
-        className="rounded border border-line px-1.5 py-0.5 font-mono text-xs text-accent-dim transition-colors hover:border-line-strong hover:text-accent"
+        className="rounded border border-dashed border-line-strong px-2 py-0.5 font-mono text-xs text-accent-dim transition-colors hover:border-yellow hover:text-yellow"
       >
         &gt;_
       </button>

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 type SectionProps = {
   id: string;
-  /** Small monospace label, e.g. a path or index. */
+  /** Small hand-written label, e.g. a path or index. */
   eyebrow: string;
   title: string;
   intro?: ReactNode;
@@ -24,23 +24,19 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`scroll-mt-24 border-t border-line py-16 sm:py-24 ${className ?? ""}`}
+      className={`scroll-mt-28 py-14 sm:py-20 ${className ?? ""}`}
     >
-      <div className="mx-auto w-full max-w-5xl px-6">
-        <header className="mb-12 max-w-2xl">
-          <p className="mb-3 font-mono text-xs tracking-widest text-accent-dim">
-            {eyebrow}
-          </p>
+      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+        <header className="mb-10 max-w-2xl">
+          <p className="script text-[19px] leading-none text-yellow">{eyebrow}</p>
           <h2
             id={headingId}
-            className="text-balance text-2xl font-medium tracking-tight text-foreground sm:text-3xl"
+            className="display chalk-glow mt-2 text-balance text-3xl leading-tight text-[#f4f2e6] sm:text-[2.7rem]"
           >
             {title}
           </h2>
           {intro ? (
-            <p className="mt-4 text-pretty leading-relaxed text-muted">
-              {intro}
-            </p>
+            <p className="mt-4 text-pretty leading-relaxed text-muted">{intro}</p>
           ) : null}
         </header>
         {children}

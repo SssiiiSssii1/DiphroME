@@ -13,9 +13,7 @@ export function About() {
       <div className="grid gap-x-12 gap-y-6 md:grid-cols-2">
         {site.about.map((paragraph, index) => (
           <Reveal key={index} delay={index * 80}>
-            <p className="text-pretty leading-relaxed text-muted">
-              {paragraph}
-            </p>
+            <p className="text-pretty leading-relaxed text-muted">{paragraph}</p>
           </Reveal>
         ))}
       </div>

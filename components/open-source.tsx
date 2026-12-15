@@ -5,14 +5,16 @@ import { Reveal } from "./reveal";
 import { Section } from "./section";
 
 const statusStyles: Record<ContributionStatus, string> = {
-  merged: "border-accent-dim/50 bg-accent/10 text-accent",
-  open: "border-warn/60 bg-warn/10 text-warn",
+  merged: "border-mint/60 text-mint",
+  open: "border-yellow/60 text-yellow",
 };
 
 const statusLabels: Record<ContributionStatus, string> = {
   merged: "merged",
   open: "open PR",
 };
+
+const shapes = ["sk-a", "sk-c", "sk-b", "sk-a", "sk-c"];
 
 export function OpenSource() {
   return (
@@ -23,7 +25,7 @@ export function OpenSource() {
       intro="I contribute to projects I use and depend on. Giving back to the communities behind them is part of how I work, not a side interest."
     >
       {openSourceProjects.length === 0 ? (
-        <p className="max-w-xl rounded-lg border border-dashed border-line-strong bg-surface/40 px-5 py-6 font-mono text-sm text-faint">
+        <p className="sketch sk-b max-w-xl px-5 py-6 font-mono text-sm text-faint">
           No contributions listed yet. Add them in{" "}
           <span className="text-muted">data/open-source.ts</span>.
         </p>
@@ -32,20 +34,22 @@ export function OpenSource() {
           {openSourceProjects.map((project, index) => (
             <li key={project.name}>
               <Reveal delay={index * 70} className="h-full">
-                <article className="flex h-full flex-col rounded-xl border border-line bg-surface/40 p-6 transition-colors hover:border-line-strong">
+                <article
+                  className={`sketch flex h-full flex-col p-6 ${shapes[index % shapes.length]}`}
+                >
                   <div className="flex items-start justify-between gap-x-4 gap-y-2">
                     {project.href ? (
                       <a
                         href={project.href}
                         target="_blank"
                         rel="noreferrer noopener"
-                        className="group inline-flex items-center gap-2 text-lg font-medium text-foreground transition-colors hover:text-accent"
+                        className="group inline-flex items-center gap-2 display text-[19px] leading-snug text-foreground transition-colors hover:text-accent"
                       >
                         {project.name}
                         <ArrowUpRightIcon className="size-3.5 text-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </a>
                     ) : (
-                      <h3 className="text-lg font-medium text-foreground">
+                      <h3 className="display text-[19px] leading-snug text-foreground">
                         {project.name}
                       </h3>
                     )}
@@ -86,9 +90,7 @@ export function OpenSource() {
                       {project.note}
                     </p>
                   ) : (
-                    <p className="mt-3 font-mono text-xs text-faint">
-                      Contributor
-                    </p>
+                    <p className="mt-3 font-mono text-xs text-faint">Contributor</p>
                   )}
                 </article>
               </Reveal>

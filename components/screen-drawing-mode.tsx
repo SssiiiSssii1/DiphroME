@@ -22,7 +22,7 @@ type DragCandidate = {
 
 const DRAG_THRESHOLD = 5;
 const STROKE_LIFETIME = 2600;
-const STROKE_COLOR = "#7fe0a6";
+const STROKE_COLOR = "#f0d078";
 
 function getPoint(x: number, y: number): Point {
   return { x, y };

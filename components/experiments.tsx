@@ -3,6 +3,8 @@ import { ArrowUpRightIcon, GitHubIcon } from "./icons";
 import { Reveal } from "./reveal";
 import { Section } from "./section";
 
+const shapes = ["sk-b", "sk-a", "sk-c", "sk-a"];
+
 export function Experiments() {
   return (
     <Section
@@ -12,7 +14,7 @@ export function Experiments() {
       intro="Projects I take on to find out how something actually works underneath — a terminal, two worker pools, a cipher, a language's text. A short list on purpose."
     >
       {experiments.length === 0 ? (
-        <p className="max-w-xl rounded-lg border border-dashed border-line-strong bg-surface/40 px-5 py-6 font-mono text-sm text-faint">
+        <p className="sketch sk-b max-w-xl px-5 py-6 font-mono text-sm text-faint">
           No experiments listed yet. Add them in{" "}
           <span className="text-muted">data/experiments.ts</span>.
         </p>
@@ -21,16 +23,18 @@ export function Experiments() {
           {experiments.map((experiment, index) => (
             <li key={experiment.name}>
               <Reveal delay={index * 70} className="h-full">
-                <article className="terminal-card group flex h-full flex-col rounded-xl border border-line bg-surface/40 p-5 transition-colors hover:border-line-strong">
+                <article
+                  className={`sketch flex h-full flex-col p-5 ${shapes[index % shapes.length]}`}
+                >
                   <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
                     <div className="flex min-w-0 items-baseline gap-3">
                       <span
-                        className="font-mono text-xs text-accent-dim"
+                        className="script text-[22px] leading-none text-yellow opacity-85"
                         aria-hidden="true"
                       >
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <h3 className="text-balance text-base font-medium text-foreground">
+                      <h3 className="display text-balance text-[19px] leading-snug text-foreground">
                         {experiment.name}
                       </h3>
                     </div>
@@ -43,7 +47,7 @@ export function Experiments() {
                       >
                         <GitHubIcon className="size-4" />
                         source
-                        <ArrowUpRightIcon className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        <ArrowUpRightIcon className="size-3.5" />
                       </a>
                     ) : null}
                   </div>
@@ -53,17 +57,14 @@ export function Experiments() {
                   </p>
 
                   {experiment.note ? (
-                    <p className="mt-2 text-pretty text-xs leading-relaxed text-faint">
+                    <p className="card-more mt-2 text-pretty text-[13.5px]">
                       {experiment.note}
                     </p>
                   ) : null}
 
                   <ul className="mt-auto flex flex-wrap gap-2 pt-4">
                     {experiment.stack.map((tech) => (
-                      <li
-                        key={tech}
-                        className="rounded border border-line bg-elevated/60 px-2 py-0.5 font-mono text-[0.7rem] text-foreground/90"
-                      >
+                      <li key={tech} className="chip">
                         {tech}
                       </li>
                     ))}

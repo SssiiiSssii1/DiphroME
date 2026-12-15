@@ -10,8 +10,8 @@ export function SocialLinks({
   className?: string;
 }) {
   return (
-    <ul className={`flex flex-wrap items-center gap-3 ${className ?? ""}`}>
-      {links.map((link) => {
+    <ul className={`flex flex-wrap items-center gap-x-4 gap-y-5 ${className ?? ""}`}>
+      {links.map((link, index) => {
         const Icon = socialIcon(link.icon);
         const isExternal = !link.href.startsWith("mailto:");
         return (
@@ -21,10 +21,12 @@ export function SocialLinks({
               {...(isExternal
                 ? { target: "_blank", rel: "noreferrer noopener" }
                 : {})}
-              className="group inline-flex items-center gap-2 rounded-md border border-line bg-surface/60 px-3.5 py-2 text-sm text-muted transition-colors hover:border-accent-dim/60 hover:text-foreground focus-visible:border-accent-dim/60"
+              className="tape-btn"
+              data-tilt={String((index % 3) + 1)}
             >
-              <Icon className="size-4 text-faint transition-colors group-hover:text-accent" />
+              <Icon className="icon size-4" />
               {link.label}
+              <span aria-hidden="true">↗</span>
             </a>
           </li>
         );

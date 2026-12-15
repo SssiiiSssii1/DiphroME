@@ -15,16 +15,16 @@ export function Philosophy() {
           <li key={reflection.title}>
             <Reveal
               delay={index * 70}
-              className="grid grid-cols-[auto_1fr] gap-x-5 border-l border-line pl-6"
+              className="grid grid-cols-[auto_1fr] gap-x-5 border-l-2 border-dashed border-line-strong pl-6"
             >
               <span
-                className="pt-0.5 font-mono text-xs text-accent-dim"
+                className="script pt-0.5 text-[22px] leading-none text-yellow opacity-85"
                 aria-hidden="true"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div>
-                <h3 className="text-balance text-lg font-medium text-foreground">
+                <h3 className="display text-balance text-[21px] leading-snug text-foreground">
                   {reflection.title}
                 </h3>
                 <p className="mt-2 text-pretty leading-relaxed text-muted">
@@ -36,16 +36,16 @@ export function Philosophy() {
         ))}
       </ol>
 
-      <ul className="mt-14 grid gap-4 sm:grid-cols-2">
+      <ul className="mt-14 grid gap-6 sm:grid-cols-2">
         {quotations.map((quotation) => (
           <li key={quotation.author}>
             <Reveal className="h-full">
-              <figure className="flex h-full flex-col rounded-xl border border-line bg-surface/40 p-6 transition-colors hover:border-line-strong">
+              <figure className="paper-note flex h-full flex-col">
                 {quotation.arabic ? (
                   <p
                     lang="ar"
                     dir="rtl"
-                    className={`text-balance font-arabic text-xl leading-loose text-accent-dim${
+                    className={`text-balance font-arabic text-xl leading-loose text-[#22301f]${
                       quotation.text ? "" : " flex-1"
                     }`}
                   >
@@ -54,14 +54,14 @@ export function Philosophy() {
                 ) : null}
                 {quotation.text ? (
                   <blockquote
-                    className={`flex-1 text-pretty leading-relaxed text-foreground/90 italic${
-                      quotation.arabic ? " mt-4 border-t border-line pt-4" : ""
+                    className={`flex-1 text-pretty leading-relaxed text-[#2b352d] italic${
+                      quotation.arabic ? " mt-4 border-t border-[#26302a]/20 pt-4" : ""
                     }`}
                   >
                     &ldquo;{quotation.text}&rdquo;
                   </blockquote>
                 ) : null}
-                <figcaption className="mt-4 font-mono text-xs text-faint">
+                <figcaption className="mt-4 font-mono text-xs text-[#4c574a]">
                   {quotation.authorArabic ? (
                     <span lang="ar" dir="rtl" className="font-arabic">
                       {quotation.authorArabic}

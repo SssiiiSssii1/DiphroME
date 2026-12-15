@@ -16,14 +16,15 @@ export function Contact() {
         {emailLink ? (
           <a
             href={emailLink.href}
-            className="mt-8 inline-flex items-center gap-2.5 rounded-md border border-accent-dim/50 bg-accent/5 px-4 py-2.5 text-sm text-accent transition-colors hover:bg-accent/10"
+            className="tape-btn mt-10 inline-flex"
+            data-tilt="2"
           >
-            <MailIcon className="size-4" />
+            <MailIcon className="icon size-4" />
             {emailLink.href.replace("mailto:", "")}
           </a>
         ) : null}
 
-        <SocialLinks className="mt-6" />
+        <SocialLinks className="mt-10" />
       </div>
     </Section>
   );

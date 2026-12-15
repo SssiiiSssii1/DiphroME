@@ -60,10 +60,7 @@ function TerminalOutput({
 
   return (
     <>
-      <pre
-        aria-hidden="true"
-        className="whitespace-pre-wrap break-words text-foreground/90"
-      >
+      <pre aria-hidden="true" className="whitespace-pre-wrap break-words">
         {reducedMotion ? text : text.slice(0, count)}
         <span className="terminal-cursor" />
       </pre>
@@ -115,14 +112,12 @@ export function Terminal({ user, entries }: TerminalProps) {
   if (!current) return null;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-line-strong bg-surface/70 glow backdrop-blur">
-      <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-        <span className="flex gap-1.5" aria-hidden="true">
-          <span className="size-2.5 rounded-full bg-red-500" />
-          <span className="size-2.5 rounded-full bg-yellow-400" />
-          <span className="size-2.5 rounded-full bg-green-500" />
-        </span>
-        <span className="mx-auto font-mono text-xs text-faint">
+    <div className="term sk-b overflow-hidden">
+      <div className="term-bar">
+        <i aria-hidden="true" />
+        <i aria-hidden="true" />
+        <i aria-hidden="true" />
+        <span className="term-title">
           {user}@portfolio — reference
         </span>
       </div>
@@ -131,7 +126,7 @@ export function Terminal({ user, entries }: TerminalProps) {
         role="tablist"
         aria-label="Reference topics"
         onKeyDown={onKeyDown}
-        className="flex flex-wrap gap-2 border-b border-line px-4 py-3"
+        className="term-tabs"
       >
         {entries.map((entry, index) => {
           const selected = index === active;
@@ -148,10 +143,7 @@ export function Terminal({ user, entries }: TerminalProps) {
               aria-controls="terminal-panel"
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(index)}
-              className={`rounded border px-2.5 py-1 font-mono text-xs transition-colors ${selected
-                ? "border-accent-dim/60 bg-accent/10 text-accent"
-                : "border-line text-muted hover:border-line-strong hover:text-foreground"
-                }`}
+              className="term-tab"
             >
               {entry.command}
             </button>
@@ -163,12 +155,12 @@ export function Terminal({ user, entries }: TerminalProps) {
         id="terminal-panel"
         role="tabpanel"
         aria-labelledby={`terminal-tab-${current.id}`}
-        className="px-4 py-5 font-mono text-sm leading-relaxed"
+        className="term-body"
       >
-        <p className="mb-3 text-muted">
-          <span className="text-accent">{user}@portfolio</span>
-          <span className="text-faint">:~$</span>{" "}
-          <span className="text-foreground">{current.command}</span>
+        <p className="mb-3">
+          <span className="term-prompt">{user}@portfolio</span>
+          <span className="term-path">:~$</span>{" "}
+          <span className="term-cmd">{current.command}</span>
         </p>
         <TerminalOutput key={current.id} text={full} reducedMotion={reducedMotion} />
       </div>
