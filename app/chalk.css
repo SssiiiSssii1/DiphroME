@@ -282,15 +282,17 @@
 .hero-name {
   font-family: var(--font-display), ui-rounded, system-ui, sans-serif;
   font-weight: 700;
-  font-size: clamp(2.5rem, 6.1vw, 4.5rem);
-  line-height: 0.98;
+  font-size: clamp(2.05rem, 3.5vw, 3.3rem);
+  line-height: 1.02;
   letter-spacing: -0.015em;
   color: #f4f2e6;
 }
 
+.hero-name .l1,
 .hero-name .l2 {
   position: relative;
   display: inline-block;
+  white-space: nowrap;
 }
 
 .squiggle {

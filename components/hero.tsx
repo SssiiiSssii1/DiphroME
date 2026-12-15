@@ -60,7 +60,7 @@ export function Hero() {
             data-sticker-obstacle
             className="hero-name chalk-glow mt-4"
           >
-            {nameLineOne}
+            <span className="l1">{nameLineOne}</span>
             <br />
             <span className="l2">
               {nameLineTwo}
