@@ -60,6 +60,7 @@ html {
 }
 
 body {
+  overflow-x: clip;
   background-color: var(--color-board-deep);
   color: var(--color-foreground);
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
